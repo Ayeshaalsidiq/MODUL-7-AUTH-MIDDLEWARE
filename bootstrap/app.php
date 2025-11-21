@@ -11,14 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // --- TEMPEL KODE ALIAS DI SINI ---
         $middleware->alias([
             'penjual' => \App\Http\Middleware\Penjual::class,
             'pembeli' => \App\Http\Middleware\Pembeli::class,
-            // 'admin' => \App\Http\Middleware\Admin::class, // Uncomment jika admin sudah ada
+
         ]);
-        // ---------------------------------
     })
-    ->withExceptions(function (Exceptions $exceptions) {
-        //
-    })->create();
+    ->withExceptions(function (Exceptions $exceptions) {})->create();

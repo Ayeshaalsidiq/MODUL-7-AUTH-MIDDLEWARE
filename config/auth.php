@@ -40,12 +40,10 @@ return [
             'provider' => 'users',
         ],
 
-        // --- INI JUGA KURANG TADI ---
         'admin' => [
             'driver' => 'session',
-            'provider' => 'admins', // Nyambung ke provider 'admins' di bawah
+            'provider' => 'admins',
         ],
-        // ---------------------------
 
         'penjual' => [
             'driver' => 'session',
@@ -63,12 +61,10 @@ return [
             'model' => env('AUTH_MODEL', App\Models\User::class),
         ],
 
-        // --- INI YANG KURANG TADI ---
         'admins' => [
             'driver' => 'eloquent',
-            'model' => App\Models\Admin::class, // Pastikan Model Admin sudah ada
+            'model' => App\Models\Admin::class,
         ],
-        // ---------------------------
 
         'penjuals' => [
             'driver' => 'eloquent',
